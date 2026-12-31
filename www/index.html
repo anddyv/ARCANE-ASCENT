@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Arcane Ascent</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- WIZARD INTRO SPLASH -->
+  <div id="wizard-splash" class="wizard-splash" role="button" aria-label="Skip intro">
+    <div class="sparkle s1">✦</div>
+    <div class="sparkle s2">✧</div>
+    <div class="sparkle s3">✦</div>
+    <div class="sparkle s4">⋆</div>
+    <div class="wizard-stage">
+      <svg class="wizard-svg" viewBox="0 0 200 220" width="170" height="190" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff4b8" stop-opacity="1"/>
+            <stop offset="45%" stop-color="#e5b84b" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#9b5de5" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Rune circle -->
+        <circle class="rune-ring" cx="100" cy="182" r="56" fill="none" stroke="#e5b84b" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+        <!-- Cloak -->
+        <path d="M62 182 L76 112 L124 112 L138 182 Z" fill="#2e1852" stroke="#e5b84b" stroke-width="2"/>
+        <!-- Head / shadow -->
+        <circle cx="100" cy="96" r="18" fill="#170c29"/>
+        <!-- Glowing eyes -->
+        <circle class="wiz-eye" cx="93" cy="96" r="2.6" fill="#ffe17d"/>
+        <circle class="wiz-eye" cx="107" cy="96" r="2.6" fill="#ffe17d"/>
+        <!-- Hat brim -->
+        <ellipse cx="100" cy="84" rx="34" ry="8" fill="#241240" stroke="#e5b84b" stroke-width="2"/>
+        <!-- Hat cone -->
+        <path d="M74 82 L98 22 L126 82 Z" fill="#2e1852" stroke="#e5b84b" stroke-width="2"/>
+        <path d="M98 22 L112 46" stroke="#e5b84b" stroke-width="2" stroke-linecap="round"/>
+        <!-- Staff -->
+        <line x1="146" y1="62" x2="140" y2="184" stroke="#8d6535" stroke-width="6" stroke-linecap="round"/>
+        <!-- Staff orb glow -->
+        <circle class="orb-pulse" cx="146" cy="54" r="22" fill="url(#orbGlow)"/>
+        <circle cx="146" cy="54" r="7" fill="#fff5cc"/>
+      </svg>
+      <h1 class="splash-title">Arcane Ascent</h1>
+      <p class="splash-sub">Walk. Duel. Ascend to Archmage.</p>
+    </div>
+  </div>
+  <div class="app-shell">
+    <!-- AUTH SCREEN -->
+    <section id="auth-view" class="auth-wrap">
+      <div class="auth-card">
+        <h1 class="gold-title">Arcane Ascent</h1>
+        <p class="muted">Walk to ascend from Goblin to Archmage</p>
+        <div class="auth-tabs">
+          <button id="tab-login" class="pill-btn active">Sign In</button>
+          <button id="tab-register" class="pill-btn">Register</button>
+        </div>
+        <form id="auth-form">
+          <input id="username" type="text" placeholder="Mage name" required />
+          <input id="password" type="password" placeholder="Password" required />
+          <button type="submit" id="auth-btn" class="gold-btn">Enter the Guild</button>
+        </form>
+        <p id="auth-error" class="error-text"></p>
+      </div>
+    </section>
+
+    <!-- MAIN APP -->
+    <div id="app-view" class="hidden">
+      <header class="top-bar">
+        <span id="display-name" class="user-name"></span>
+        <button id="logout-btn" class="outline-btn">Log out</button>
+      </header>
+
+      <main class="content">
+        <!-- TODAY TAB -->
+        <section id="tab-today" class="tab-panel">
+          <p id="today-date" class="date-label"></p>
+          <h1 id="rank-heading" class="rank-title">Goblin</h1>
+          <p id="next-rank-text" class="next-rank-sub"></p>
+          <div class="progress-track">
+            <div id="rank-progress" class="progress-fill"></div>
+          </div>
+
+          <div class="section-head">
+            <h2>Today's rituals <span id="rituals-done-label" class="muted-inline">0 of 1 done</span></h2>
+          </div>
+
+          <div id="rituals-list"></div>
+
+          <div class="card counter-card">
+            <div class="card-kicker">STEP COUNTER</div>
+            <button id="toggle-sensor" class="gold-btn big-btn">🔄 Sync steps from phone</button>
+            <p id="sensor-status" class="muted small">Synced: tap to start live step sensor.</p>
+            <div class="divider"></div>
+            <div class="manual-panel">
+              <div class="inline-row">
+                <input id="goal-input" type="number" placeholder="Daily step goal (e.g. 10000)" min="100" />
+                <button id="save-goal-btn" class="outline-btn compact-btn">Set goal</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card week-card">
+            <p class="card-label">This week</p>
+            <div id="week-dots" class="week-dots"></div>
+          </div>
+
+          <button id="new-ritual-btn" class="gold-btn big-btn">+ New ritual</button>
+          <div id="new-ritual-box" class="card hidden">
+            <div class="inline-row">
+              <input id="new-ritual-input" type="text" placeholder="e.g. Drink 2L water" />
+              <button id="save-ritual-btn" class="gold-btn compact-btn">Add</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUEST LOG TAB -->
+        <section id="tab-quests" class="tab-panel hidden">
+          <h1 class="page-title">Quest Log</h1>
+          <p id="quest-summary" class="muted"></p>
+
+          <label class="field-label">New milestone</label>
+          <div class="inline-row">
+            <input id="quest-title" type="text" placeholder="e.g. Run a 10 km race" />
+            <button id="add-quest-btn" class="gold-btn compact-btn">Add</button>
+          </div>
+
+          <label class="field-label">Target date (optional)</label>
+          <input id="quest-date" type="date" />
+
+          <h3 class="group-title">In progress</h3>
+          <div id="quests-active"></div>
+
+          <h3 class="group-title">Completed</h3>
+          <div id="quests-done"></div>
+        </section>
+
+        <!-- FEATS TAB -->
+        <section id="tab-feats" class="tab-panel hidden">
+          <h1 class="page-title">Spellbook of Feats <span id="feats-count-inline" class="count-inline">0</span></h1>
+          <p id="feats-of" class="muted">of 18</p>
+
+          <div id="rank-pills" class="rank-pills"></div>
+
+          <div class="stats-grid">
+            <div class="stat-card"><strong id="stat-mana">0</strong><span>Total mana</span></div>
+            <div class="stat-card"><strong id="stat-steps">0</strong><span>Total steps</span></div>
+            <div class="stat-card"><strong id="stat-rituals">0</strong><span>Ritual check-ins</span></div>
+            <div class="stat-card"><strong id="stat-streak">0</strong><span>Best ritual streak</span></div>
+            <div class="stat-card"><strong id="stat-perfect">0</strong><span>Perfect days</span></div>
+            <div class="stat-card"><strong id="stat-quests">0</strong><span>Quests done</span></div>
+          </div>
+
+          <div id="feats-list"></div>
+
+          <div class="reset-wrap">
+            <button id="reset-btn" class="danger-btn">Return to Goblin (reset all)</button>
+          </div>
+        </section>
+
+        <!-- GUILD (ONLINE LEADERBOARD) TAB -->
+        <section id="tab-guild" class="tab-panel hidden">
+          <h1 class="page-title">Guild Hall</h1>
+          <p id="sync-badge" class="muted"></p>
+                              <div class="room-panel">
+            <h2 class="duel-heading">🔐 Private Room (Code)</h2>
+            <p class="muted small">Create a room for 1 friend or a group. Share the code to compete privately.</p>
+            <div class="room-actions">
+              <select id="room-mode">
+                <option value="daily">Daily Steps Battle</option>
+                <option value="archmage">Race to Archmage (300k)</option>
+              </select>
+              <button id="create-room-btn" class="gold-btn">Create Room</button>
+            </div>
+            <div class="room-join-row">
+              <input id="room-code-input" type="text" maxlength="6" placeholder="Enter room code (e.g. 4829)" />
+              <button id="join-room-btn" class="outline-btn">Join</button>
+            </div>
+            <p id="room-msg" class="muted small"></p>
+            <div id="active-rooms-list"></div>
+          </div>
+
+          <div class="duel-panel">
+            <h2 class="duel-heading">⚔️ 1v1 Wizard Duel</h2>
+            <p class="muted small">Challenge any mage by name for Daily Steps or Race to Archmage.</p>
+            <div class="duel-form">
+              <input id="duel-opponent" type="text" placeholder="Opponent mage name" />
+              <select id="duel-mode">
+                <option value="daily">Most Steps Today</option>
+                <option value="archmage">Race to Archmage (300k)</option>
+              </select>
+              <button id="start-duel-btn" class="gold-btn">Challenge</button>
+            </div>
+            <div id="active-duels-list"></div>
+          </div>
+
+          <h2 class="duel-heading" style="margin-top:18px;">🏆 Guild Leaderboard</h2>
+          <div id="leaderboard-list"></div>
+          <button id="refresh-guild-btn" class="outline-btn full-btn">Refresh Guild</button>
+        </section>
+      </main>
+
+      <!-- BOTTOM NAV -->
+      <nav class="bottom-nav">
+        <button data-tab="today" class="nav-btn active">Today</button>
+        <button data-tab="quests" class="nav-btn">Quest Log</button>
+        <button data-tab="feats" class="nav-btn">Feats</button>
+        <button data-tab="guild" class="nav-btn">Guild</button>
+      </nav>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
