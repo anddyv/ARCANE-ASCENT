@@ -1,0 +1,8 @@
+{
+  "appId": "com.arcanesteps.app",
+  "appName": "Arcane Ascent",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
