@@ -58,6 +58,14 @@ function emptyUser(password) {
   };
 }
 
+function loadUser(name) {
+  if (!name) return null;
+  const users = loadUsers();
+  if (users[name]) return users[name];
+  const lower = String(name).toLowerCase();
+  const key = Object.keys(users).find(k => k.toLowerCase() === lower);
+  return key ? users[key] : null;
+}
 function loadUsers() {
   return JSON.parse(localStorage.getItem(USERS_KEY) || "{}");
 }
